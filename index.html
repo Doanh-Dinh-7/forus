@@ -628,36 +628,65 @@
         margin-bottom: 24px;
       }
 
+      .filter-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 9px 18px;
+        border-radius: 999px;
+        border: 1px solid rgba(212, 93, 121, 0.24);
+        background: rgba(255, 255, 255, 0.78);
+        color: var(--text-muted);
+        font-family: inherit;
+        font-size: 0.86rem;
+        font-weight: 500;
+        cursor: pointer;
+        backdrop-filter: blur(8px);
+        transition: all 0.22s ease;
+      }
+
+      .filter-btn:hover {
+        border-color: var(--accent);
+        color: var(--accent-deep);
+      }
+
+      .filter-btn.is-active {
+        background: linear-gradient(135deg, #dd6c87 0%, #b94460 100%);
+        color: #fff;
+        border-color: transparent;
+        box-shadow: 0 8px 20px rgba(185, 68, 96, 0.25);
+      }
+
       .gallery-grid {
         display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 20px;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 16px;
       }
 
       .polaroid {
         background: rgba(255, 255, 255, 0.92);
-        border-radius: 18px;
-        padding: 12px 12px 18px;
+        border-radius: 16px;
+        padding: 9px 9px 12px;
         box-shadow: var(--shadow-card);
         border: 1px solid rgba(212, 93, 121, 0.14);
         transition:
-          transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
-          box-shadow 0.3s ease;
+          transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+          box-shadow 0.28s ease;
         display: flex;
         flex-direction: column;
         cursor: pointer;
       }
 
       .polaroid:hover {
-        transform: translateY(-6px) rotate(var(--tilt, 0deg));
-        box-shadow: 0 18px 36px rgba(173, 63, 89, 0.16);
+        transform: translateY(-5px) scale(1.015);
+        box-shadow: 0 18px 36px rgba(173, 63, 89, 0.18);
       }
 
       .media-frame {
         position: relative;
         width: 100%;
         aspect-ratio: 4 / 5;
-        border-radius: 12px;
+        border-radius: 11px;
         overflow: hidden;
         background: linear-gradient(
           145deg,
@@ -665,15 +694,10 @@
           #f9eef2 50%,
           #fdf2e9 100%
         );
-        border: 1.5px dashed rgba(212, 93, 121, 0.35);
+        border: 1px solid rgba(212, 93, 121, 0.12);
         display: flex;
         align-items: center;
         justify-content: center;
-      }
-
-      .media-frame.has-media {
-        border-style: solid;
-        border-color: rgba(212, 93, 121, 0.15);
       }
 
       .media-frame img,
@@ -682,65 +706,67 @@
         height: 100%;
         object-fit: cover;
         display: block;
+        transition: transform 0.45s ease;
       }
 
-      .placeholder-content {
-        text-align: center;
-        padding: 20px 16px;
-        color: var(--text-muted);
-      }
-
-      .placeholder-icon {
-        font-size: 2rem;
-        display: block;
-        margin-bottom: 10px;
-        opacity: 0.8;
-      }
-
-      .placeholder-title {
-        font-size: 0.88rem;
-        font-weight: 600;
-        color: var(--accent-deep);
-        margin-bottom: 4px;
-      }
-
-      .placeholder-hint {
-        font-size: 0.77rem;
-        opacity: 0.85;
-        line-height: 1.45;
+      .polaroid:hover .media-frame img,
+      .polaroid:hover .media-frame video {
+        transform: scale(1.05);
       }
 
       .media-type-badge {
         position: absolute;
-        top: 10px;
-        right: 10px;
+        top: 8px;
+        right: 8px;
         background: rgba(67, 39, 50, 0.72);
         color: #fff;
-        font-size: 0.7rem;
+        font-size: 0.66rem;
         font-weight: 600;
-        padding: 4px 10px;
+        padding: 4px 9px;
         border-radius: 999px;
         letter-spacing: 0.05em;
         backdrop-filter: blur(4px);
       }
 
-      .polaroid-caption {
-        margin-top: 12px;
-        text-align: center;
-        padding: 0 6px;
+      .play-overlay {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: rgba(34, 18, 25, 0.18);
+        pointer-events: none;
+        transition: opacity 0.25s ease;
       }
 
-      .polaroid-caption strong {
-        display: block;
-        font-family: "Cormorant Garamond", Georgia, serif;
-        font-size: 1.18rem;
-        font-weight: 700;
-        color: var(--text-main);
+      .play-overlay span {
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.9);
+        color: var(--accent-deep);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.05rem;
+        padding-left: 3px;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22);
+      }
+
+      .polaroid:hover .play-overlay {
+        opacity: 0;
+      }
+
+      .polaroid-caption {
+        margin-top: 9px;
+        text-align: center;
+        padding: 0 4px;
       }
 
       .polaroid-caption span {
-        font-size: 0.8rem;
+        font-size: 0.76rem;
         color: var(--text-muted);
+        letter-spacing: 0.04em;
       }
 
       .gallery-note {
@@ -970,8 +996,8 @@
       /* Responsive */
       @media (max-width: 820px) {
         .gallery-grid {
-          grid-template-columns: repeat(2, 1fr);
-          gap: 14px;
+          grid-template-columns: repeat(3, 1fr);
+          gap: 12px;
         }
 
         .letter-shell {
@@ -991,7 +1017,8 @@
         }
 
         .gallery-grid {
-          grid-template-columns: 1fr;
+          grid-template-columns: repeat(2, 1fr);
+          gap: 10px;
         }
 
         .floating-bar {
@@ -1187,26 +1214,34 @@
       <section id="gallery" class="section reveal">
         <div class="section-header">
           <span class="section-tag">Khoảnh khắc tụi mình</span>
-          <h2 class="section-title">Album ảnh &amp; video</h2>
+          <h2 class="section-title">Thư viện ký ức</h2>
           <p class="section-desc">
-            Các khung dưới đây đã để sẵn chỗ để bạn tự thêm ảnh/video sau. Bạn
-            có thể bấm vào từng khung để xem thử ảnh/video ngay trên máy, hoặc
-            điền đường dẫn trong mảng <code>MEDIA_ITEMS</code> ở cuối file HTML.
+            Gom lại tất cả những bức ảnh và thước phim nhỏ của tụi mình ở một
+            nơi &mdash; bấm vào từng mục để xem trọn vẹn hơn.
           </p>
         </div>
 
-        <div class="gallery-toolbar">
-          <button class="btn btn-secondary" id="add-slot-btn" type="button">
-            ＋ Thêm khung mới
+        <div class="gallery-toolbar" id="gallery-filters">
+          <button
+            class="filter-btn is-active"
+            data-filter="all"
+            type="button"
+          >
+            Tất cả (<span id="count-all">0</span>)
+          </button>
+          <button class="filter-btn" data-filter="image" type="button">
+            Ảnh (<span id="count-image">0</span>)
+          </button>
+          <button class="filter-btn" data-filter="video" type="button">
+            Video (<span id="count-video">0</span>)
           </button>
         </div>
 
         <div class="gallery-grid" id="gallery-grid"></div>
 
         <p class="gallery-note">
-          Mẹo: Ảnh/video chọn trực tiếp trên trang chỉ hiển thị tạm để xem thử.
-          Để lưu cố định khi mở lại hoặc gửi tặng, hãy điền đường dẫn file vào
-          phần <code>MEDIA_ITEMS</code> trong code.
+          Dùng phím mũi tên <code>←</code> / <code>→</code> khi đang xem phóng
+          to để lướt nhanh qua các ký ức ♥
         </p>
       </section>
 
@@ -1285,49 +1320,68 @@
       };
 
       /* =====================================================================
-       * DANH SÁCH ẢNH & VIDEO
-       * ---------------------------------------------------------------------
-       * Để thêm ảnh/video cố định, điền đường dẫn vào trường `src`:
-       *   Ví dụ ảnh:   { type: 'image', src: 'pictures/IMG_1303.JPG', title: 'Buổi hẹn đầu', subtitle: '23/11/2026' }
-       *   Ví dụ video: { type: 'video', src: 'pictures/video.mp4', title: 'Khoảnh khắc nhỏ', subtitle: 'Tháng 12/2026' }
-       * Khi `src` để trống "", trang sẽ hiện khung chờ đẹp mắt để bạn thêm sau.
+       * THƯ VIỆN KÝ ỨC (TOÀN BỘ ẢNH & VIDEO TRONG THƯ MỤC pictures/)
+       * Không phân theo giai đoạn — bạn có thể thêm/bớt phần tử bất cứ lúc nào.
        * ===================================================================== */
       const MEDIA_ITEMS = [
         {
           type: "image",
-          src: "",
-          title: "Tấm ảnh đầu tiên",
-          subtitle: "Chờ tụi mình điền vào ♥",
+          src: "pictures/att.4yfX3uCSXhxAej1C4-5lGXCIM6Cgszim0RP-XB3LkiQ.jpg",
         },
         {
           type: "image",
-          src: "",
-          title: "Buổi hẹn quán quen",
-          subtitle: "Chờ thêm ảnh sau",
-        },
-        {
-          type: "image",
-          src: "",
-          title: "Nụ cười rất hiền",
-          subtitle: "Chờ thêm ảnh sau",
+          src: "pictures/att.A1kzbz-yz5CM8CtbbcfPgd0fkqdv6K6L1g0n89nqpkA.jpg",
         },
         {
           type: "video",
-          src: "",
-          title: "Thước phim nhỏ",
-          subtitle: "Chờ thêm video sau",
+          src: "pictures/att.0ZKM_WfsUi_2BGntfjRsu_NUodzvTayoC2Py3VrISYo.mp4",
         },
         {
           type: "image",
-          src: "",
-          title: "Một chiều thật êm",
-          subtitle: "Chờ thêm ảnh sau",
+          src: "pictures/att.cGw-fCKKSHdlkaGDInYS80VJfT2CEACHjn0xQxbhbYo.jpg",
         },
         {
           type: "image",
-          src: "",
-          title: "Ngày 23 tiếp theo",
-          subtitle: "Hẹn nhau phía trước",
+          src: "pictures/att.ExIiLgO53a4ejkU6dSoCcY6_LhO8aMaAhUZQDTKFk30.jpg",
+        },
+        {
+          type: "image",
+          src: "pictures/att.gECwy8AMKTEpG4A5QMldEa6GqWynZOlP3E19rsyhlXw.jpg",
+        },
+        {
+          type: "image",
+          src: "pictures/att.hGvfI3d4Cs3ctMSGb08sBoitqwLnqsEpbFwM5ONmaiY.jpg",
+        },
+        {
+          type: "image",
+          src: "pictures/att.HhACA7i1Tu1PvTiRNF-IimNCucswDg9v_qxI3JL5JJg.jpg",
+        },
+        {
+          type: "image",
+          src: "pictures/att.JgyHxKoOARDTTuU0FZcLQMfv_2IIFGT5J04zjB9XAhU.jpg",
+        },
+        {
+          type: "image",
+          src: "pictures/att.out3wh52OTC76V1UTLMSdAYPAL70kY80CRQDl2HXBcY.jpg",
+        },
+        {
+          type: "image",
+          src: "pictures/att.tVjQwEnBfooU8Ahc2z-_P475aRVLDe_U1KZBLqrSAYc.jpg",
+        },
+        {
+          type: "image",
+          src: "pictures/F761F3A8-7C7A-4B8F-BA44-2251A247B5B7.png",
+        },
+        { type: "image", src: "pictures/IMG_1258.PNG" },
+        { type: "image", src: "pictures/IMG_1303.JPG" },
+        { type: "image", src: "pictures/IMG_1326.JPG" },
+        { type: "image", src: "pictures/IMG_1388.PNG" },
+        { type: "image", src: "pictures/IMG_1389.PNG" },
+        { type: "image", src: "pictures/IMG_1537.PNG" },
+        { type: "image", src: "pictures/IMG_1538.PNG" },
+        {
+          type: "video",
+          src: "pictures/vo%CC%9B%CC%81i%20em%20anh%20chi%CC%89%20la%CC%80%20%E2%80%9C%20tha%CC%86%CC%80ng%20ba%CC%A3n%20tha%CC%82n%E2%80%9D%20%20)).mov",
         },
       ];
 
@@ -1374,11 +1428,15 @@
       setInterval(updateCounter, 1000);
 
       /* ---------------------------------------------------------------------
-       * 2. ALBUM ẢNH & VIDEO + XEM THỬ TẠI CHỖ + LIGHTBOX
+       * 2. THƯ VIỆN KÝ ỨC + BỘ LỌC ẢNH/VIDEO + LIGHTBOX
        * --------------------------------------------------------------------- */
       const galleryGrid = document.getElementById("gallery-grid");
-      const mediaPicker = document.getElementById("media-picker");
-      const addSlotBtn = document.getElementById("add-slot-btn");
+      const filterButtons = document.querySelectorAll(
+        "#gallery-filters .filter-btn",
+      );
+      const countAllEl = document.getElementById("count-all");
+      const countImageEl = document.getElementById("count-image");
+      const countVideoEl = document.getElementById("count-video");
 
       const lightbox = document.getElementById("lightbox");
       const lbStage = document.getElementById("lb-stage");
@@ -1388,123 +1446,88 @@
       const lbPrev = document.getElementById("lb-prev");
       const lbNext = document.getElementById("lb-next");
 
-      const tilts = [
-        "-1.6deg",
-        "1.4deg",
-        "-1.1deg",
-        "1.5deg",
-        "-1.3deg",
-        "1.2deg",
-      ];
-      let pendingSlotIndex = null;
+      let currentFilter = "all";
+      let filteredItems = [...MEDIA_ITEMS];
       let currentLightboxIndex = -1;
 
+      function updateFilterCounts() {
+        const imageCount = MEDIA_ITEMS.filter(
+          (item) => item.type === "image",
+        ).length;
+        const videoCount = MEDIA_ITEMS.filter(
+          (item) => item.type === "video",
+        ).length;
+        countAllEl.textContent = MEDIA_ITEMS.length;
+        countImageEl.textContent = imageCount;
+        countVideoEl.textContent = videoCount;
+      }
+
       function renderGallery() {
+        filteredItems = MEDIA_ITEMS.filter((item) =>
+          currentFilter === "all" ? true : item.type === currentFilter,
+        );
         galleryGrid.innerHTML = "";
 
-        MEDIA_ITEMS.forEach((item, index) => {
+        filteredItems.forEach((item, index) => {
           const card = document.createElement("div");
           card.className = "polaroid";
-          card.style.setProperty("--tilt", tilts[index % tilts.length]);
 
           const frame = document.createElement("div");
-          frame.className = "media-frame" + (item.src ? " has-media" : "");
+          frame.className = "media-frame";
 
-          if (item.src) {
-            if (item.type === "video") {
-              const vid = document.createElement("video");
-              vid.src = item.src;
-              vid.muted = true;
-              vid.loop = true;
-              vid.playsInline = true;
-              vid.preload = "metadata";
-              frame.appendChild(vid);
+          if (item.type === "video") {
+            const vid = document.createElement("video");
+            vid.src = item.src;
+            vid.muted = true;
+            vid.loop = true;
+            vid.playsInline = true;
+            vid.preload = "metadata";
+            frame.appendChild(vid);
 
-              const badge = document.createElement("span");
-              badge.className = "media-type-badge";
-              badge.textContent = "VIDEO";
-              frame.appendChild(badge);
+            const badge = document.createElement("span");
+            badge.className = "media-type-badge";
+            badge.textContent = "VIDEO";
+            frame.appendChild(badge);
 
-              card.addEventListener("mouseenter", () =>
-                vid.play().catch(() => {}),
-              );
-              card.addEventListener("mouseleave", () => vid.pause());
-            } else {
-              const img = document.createElement("img");
-              img.src = item.src;
-              img.alt = item.title || "Kỷ niệm của tụi mình";
-              img.loading = "lazy";
-              frame.appendChild(img);
-            }
+            const playOverlay = document.createElement("div");
+            playOverlay.className = "play-overlay";
+            playOverlay.innerHTML = "<span>▶</span>";
+            frame.appendChild(playOverlay);
 
-            card.addEventListener("click", () => openLightbox(index));
+            card.addEventListener("mouseenter", () =>
+              vid.play().catch(() => {}),
+            );
+            card.addEventListener("mouseleave", () => vid.pause());
           } else {
-            const placeholder = document.createElement("div");
-            placeholder.className = "placeholder-content";
-            placeholder.innerHTML = `
-            <span class="placeholder-icon">${item.type === "video" ? "🎬" : "📷"}</span>
-            <div class="placeholder-title">${item.type === "video" ? "Chỗ để video" : "Chỗ để ảnh"}</div>
-            <div class="placeholder-hint">Bấm để chọn thử ${item.type === "video" ? "video" : "ảnh"} từ máy</div>
-          `;
-            frame.appendChild(placeholder);
-
-            card.addEventListener("click", () => {
-              pendingSlotIndex = index;
-              mediaPicker.value = "";
-              mediaPicker.click();
-            });
+            const img = document.createElement("img");
+            img.src = item.src;
+            img.alt = `Ký ức #${pad(index + 1)}`;
+            img.loading = "lazy";
+            frame.appendChild(img);
           }
 
           const caption = document.createElement("div");
           caption.className = "polaroid-caption";
-          caption.innerHTML = `<strong>${escapeHtml(item.title)}</strong><span>${escapeHtml(item.subtitle)}</span>`;
+          caption.innerHTML = `<span>${item.type === "video" ? "Thước phim" : "Ký ức"} #${pad(index + 1)}</span>`;
 
+          card.addEventListener("click", () => openLightbox(index));
           card.appendChild(frame);
           card.appendChild(caption);
           galleryGrid.appendChild(card);
         });
       }
 
-      function escapeHtml(str) {
-        return String(str || "")
-          .replace(/&/g, "&amp;")
-          .replace(/</g, "&lt;")
-          .replace(/>/g, "&gt;")
-          .replace(/"/g, "&quot;");
-      }
-
-      mediaPicker.addEventListener("change", (e) => {
-        const file = e.target.files && e.target.files[0];
-        if (!file || pendingSlotIndex === null) return;
-
-        const objectUrl = URL.createObjectURL(file);
-        const isVideo = file.type.startsWith("video/");
-        MEDIA_ITEMS[pendingSlotIndex].src = objectUrl;
-        MEDIA_ITEMS[pendingSlotIndex].type = isVideo ? "video" : "image";
-        MEDIA_ITEMS[pendingSlotIndex].subtitle = "Đang xem thử từ máy";
-        pendingSlotIndex = null;
-        renderGallery();
-      });
-
-      addSlotBtn.addEventListener("click", () => {
-        MEDIA_ITEMS.push({
-          type: "image",
-          src: "",
-          title: `Kỷ niệm mới #${MEDIA_ITEMS.length + 1}`,
-          subtitle: "Chờ tụi mình điền vào ♥",
+      filterButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          currentFilter = btn.dataset.filter;
+          filterButtons.forEach((b) => b.classList.toggle("is-active", b === btn));
+          renderGallery();
         });
-        renderGallery();
       });
-
-      function getFilledIndices() {
-        return MEDIA_ITEMS.map((item, idx) => (item.src ? idx : -1)).filter(
-          (idx) => idx !== -1,
-        );
-      }
 
       function openLightbox(index) {
-        const item = MEDIA_ITEMS[index];
-        if (!item || !item.src) return;
+        const item = filteredItems[index];
+        if (!item) return;
         currentLightboxIndex = index;
 
         lbStage.innerHTML = "";
@@ -1519,18 +1542,17 @@
         } else {
           const img = document.createElement("img");
           img.src = item.src;
-          img.alt = item.title || "Kỷ niệm";
+          img.alt = `Ký ức #${pad(index + 1)}`;
           img.className = "lightbox-media";
           lbStage.appendChild(img);
         }
 
-        lbTitle.textContent = item.title || "";
-        lbSubtitle.textContent = item.subtitle || "";
+        lbTitle.textContent = `${item.type === "video" ? "Thước phim" : "Ký ức"} #${pad(index + 1)}`;
+        lbSubtitle.textContent = `${index + 1} / ${filteredItems.length}`;
         lightbox.classList.add("is-open");
 
-        const filled = getFilledIndices();
-        lbPrev.style.display = filled.length > 1 ? "inline-flex" : "none";
-        lbNext.style.display = filled.length > 1 ? "inline-flex" : "none";
+        lbPrev.style.display = filteredItems.length > 1 ? "inline-flex" : "none";
+        lbNext.style.display = filteredItems.length > 1 ? "inline-flex" : "none";
       }
 
       function closeLightbox() {
@@ -1540,11 +1562,11 @@
       }
 
       function stepLightbox(dir) {
-        const filled = getFilledIndices();
-        if (filled.length <= 1) return;
-        const pos = filled.indexOf(currentLightboxIndex);
-        const nextPos = (pos + dir + filled.length) % filled.length;
-        openLightbox(filled[nextPos]);
+        if (filteredItems.length <= 1) return;
+        const nextIndex =
+          (currentLightboxIndex + dir + filteredItems.length) %
+          filteredItems.length;
+        openLightbox(nextIndex);
       }
 
       lbClose.addEventListener("click", closeLightbox);
@@ -1561,6 +1583,7 @@
         if (e.key === "ArrowRight") stepLightbox(1);
       });
 
+      updateFilterCounts();
       renderGallery();
 
       /* ---------------------------------------------------------------------
